@@ -1,0 +1,58 @@
+{
+  "engine": "pytorch (mps)",
+  "steps": 3000,
+  "best_step": 2750,
+  "graph": {
+    "accounts": 12000,
+    "transfers": 546628,
+    "illicit": 3971
+  },
+  "split": {
+    "train_illicit": 2767,
+    "train_ordinary": 379505,
+    "validation": 82345,
+    "test": 82011,
+    "test_illicit": 603
+  },
+  "test_at_0_5": {
+    "threshold": 0.5,
+    "precision": 0.6426193118756937,
+    "recall": 0.9601990049751243,
+    "f1": 0.7699468085106382,
+    "tp": 579,
+    "fp": 322,
+    "fn": 24,
+    "tn": 81086,
+    "roc_auc": 0.9986097401325396,
+    "pr_auc": 0.9605600120006265
+  },
+  "test_at_tuned_threshold": {
+    "threshold": 0.9900000095367432,
+    "precision": 0.9558303886925795,
+    "recall": 0.8971807628524047,
+    "f1": 0.9255774165953807,
+    "tp": 541,
+    "fp": 25,
+    "fn": 62,
+    "tn": 81383,
+    "roc_auc": 0.9986097401325396,
+    "pr_auc": 0.9605600120006265
+  },
+  "tuned_threshold": 0.9900000095367432,
+  "n_params": 58625,
+  "baseline_edge_lightgbm_no_graph": {
+    "tuned": {
+      "threshold": 0.857,
+      "precision": 0.9617391304347827,
+      "recall": 0.9170812603648425,
+      "f1": 0.9388794567062818,
+      "tp": 553,
+      "fp": 22,
+      "fn": 50,
+      "tn": 81386,
+      "roc_auc": 0.9987295530666896,
+      "pr_auc": 0.9717255423442548
+    },
+    "tuned_threshold": 0.857
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "n_features": 86,
+  "best_iteration": 420,
+  "tau": 0.1660964030629724,
+  "target_recall_on_validation": 0.95,
+  "split": {
+    "train": 8399,
+    "validation": 1801,
+    "test": 1800
+  },
+  "test": {
+    "n_accounts": 1800,
+    "n_mules": 170,
+    "roc_auc": 0.9904294478527607,
+    "pr_auc": 0.9527712676954788,
+    "precision": 0.8225806451612904,
+    "recall": 0.9,
+    "tp": 153,
+    "fp": 33,
+    "fn": 17,
+    "tn": 1597,
+    "pct_flagged": 10.333333333333334,
+    "precision_at_k": 0.8823529411764706,
+    "recall_by_type": {
+      "complicit": 1.0,
+      "unwitting": 0.8314606741573034,
+      "cashout_hub": 0.8461538461538461
+    }
+  },
+  "single_feature_auc": {
+    "kyc_risk": 0.5045762732926418,
+    "account_age_days": 0.34591800028443076,
+    "pass_through": 0.6648201950064452,
+    "quick_turnover_big": 0.8048821216423139,
+    "max_in": 0.6373809108623069
+  },
+  "oof_roc_auc": 0.9928242553327317,
+  "top_features_shap": {
+    "cp_hhi_in": 0.836079023198254,
+    "cp_top_share_in": 0.8265473113985623,
+    "quick_turnover": 0.5161365955857635,
+    "max_in_one_day": 0.38890081563376094,
+    "max_out_one_day": 0.3754511289886224,
+    "quick_turnover_big": 0.374975484602922,
+    "ch_NEFT_share": 0.36746700155626233,
+    "account_age_days": 0.36281114023105293,
+    "max_out": 0.33397320166189787,
+    "median_in": 0.3055871341270179,
+    "median_out": 0.28022586606719413,
+    "ch_ATM_share": 0.2601822242680869,
+    "std_in": 0.23300566824546037,
+    "n_in": 0.22749987370195707,
+    "busiest_week_share": 0.20659864088637947
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tau": 0.1660964030629724,
+  "tagcn_threshold": 0.9900000095367432,
+  "n_test_transfers": 82011,
+  "n_test_illicit": 603,
+  "accounts_flagged_by_stage1_pct": 10.825,
+  "transfers_forwarded_to_stage2_pct": 16.034434405140775,
+  "real_laundering_transfers_lost_at_stage1": 4,
+  "systems": {
+    "Stage 1 only (any transfer of a flagged account)": {
+      "precision": 0.04555133079847909,
+      "recall": 0.9933665008291874,
+      "f1": 0.08710826728713734,
+      "tp": 599,
+      "fp": 12551,
+      "fn": 4,
+      "tn": 68857,
+      "alerts": 13150
+    },
+    "Stage 2 only (TAGCN on all transfers)": {
+      "precision": 0.9558303886925795,
+      "recall": 0.8971807628524047,
+      "f1": 0.9255774165953807,
+      "tp": 541,
+      "fp": 25,
+      "fn": 62,
+      "tn": 81383,
+      "alerts": 566
+    },
+    "Stage 1 + Stage 2 (this project)": {
+      "precision": 0.9695340501792115,
+      "recall": 0.8971807628524047,
+      "f1": 0.9319552110249784,
+      "tp": 541,
+      "fp": 17,
+      "fn": 62,
+      "tn": 81391,
+      "alerts": 558
+    },
+    "Stage 1 + no-graph LightGBM (comparison)": {
+      "precision": 0.9634146341463414,
+      "recall": 0.9170812603648425,
+      "f1": 0.9396771452846219,
+      "tp": 553,
+      "fp": 21,
+      "fn": 50,
+      "tn": 81387,
+      "alerts": 574
+    }
+  },
+  "chains": {
+    "n_cases": 90,
+    "any_hop_caught": 90,
+    "every_hop_caught": 66,
+    "at_least_80pct_hops": 70
+  }
+}
