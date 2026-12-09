@@ -1,81 +1,37 @@
 # Statement-Only Detection and Tracing of Money-Mule Chains
 
-Code for a two-stage money-mule detector (LightGBM + TAGCN graph neural network) that works only from **bank statements**, the way an investigator actually receives data: one account's statement at a time.
+A study of how to find money-mule accounts, and follow the money through them, using **only bank statements**, which is how investigators actually receive data: one account's statement at a time.
 
-> **All data in this project is simulated.** No real bank data, customer data or case data was used. All results come from this simulated data and a **single experiment** (one seed, one run), so they are preliminary.
+> **All data in this project is simulated.** No real bank data, customer data or case data was used. Results come from simulated data and a single experiment, so they are preliminary.
 
-## Idea in one paragraph
+## The problem
 
-Investigators can request a bank statement for one account at a time, and every request costs effort and time. So we treat bank statements as the only input and count how many requests an investigation needs.
+In an online-fraud case, the victim pays one account, the money moves through several intermediary accounts (money mules), and it is finally cashed out. Following that chain is slow work for investigators and banks.
 
-- **Stage 1 (LightGBM):** reads one account's own statement (86 features) and gives a mule-risk score.
-- **Stage 2 (TAGCN):** looks at the money-flow neighbourhood around a transfer and scores whether the transfer is part of a laundering chain. A "staged" version only uses the statements of accounts that Stage 1 flagged.
-- **Demo (Streamlit):** upload statement files, see Stage 1 and Stage 2 verdicts, and replay held-out test cases.
+Most research on automated anti-money-laundering assumes the analyst can see the whole network of transactions. In practice a bank statement can be requested for **one account at a time**, and every request costs effort and time. This project treats bank statements as the only input and counts how many statement requests an investigation needs.
 
-## Folder guide
+## Approach
 
-| Path | What it is |
-|---|---|
-| `generate_vault.py` | Builds the simulated bank (12,000 accounts, 14 banks, 600 laundering cases, seed 2025) |
-| `bank_portal.py` | The only "door" to the bank: read-only, logs every statement request |
-| `review2/` | Stage 1, Stage 2, staged Stage 2 and combined-stage scripts, plus feature code |
-| `demo/` | Streamlit app, demo bundle builder, replay tab, trained models and sample statements |
-| `review2_outputs/` | Saved results (JSON, plots, score files) from one run |
-| `vault_out/answer_key/` | Ground-truth labels, for training and scoring only (the portal never exposes them) |
+- **Simulated bank.** A fictional banking year (12,000 accounts across 14 banks, with injected laundering cases), accessed through a read-only portal that logs every statement request.
+- **Stage 1: account screening.** A LightGBM model reads one account's own statement and gives a mule-risk score.
+- **Stage 2: transfer scoring.** A topology-adaptive graph convolutional network (TAGCN) looks at the money-flow neighbourhood around a transfer and scores whether it belongs to a laundering chain. A staged variant only uses the statements of accounts that Stage 1 flagged.
+- **Tracing.** A first prototype chooses which statement to request next, guided by the scores.
+- **Demo.** A small Streamlit interface lets a user review statements and replay held-out test cases.
 
-## Setup
+## Findings so far (simulated data, single run)
 
-Python 3.10+ is recommended.
-
-```bash
-pip install numpy pandas scikit-learn lightgbm matplotlib streamlit
-pip install torch        # optional: TAGCN falls back to a numpy engine if PyTorch is missing
-```
-
-## How to run
-
-Run everything from the repository folder (the one that contains `review2/` and `demo/`).
-
-```bash
-# 1. Build the simulated bank (about 1-2 minutes) -> writes vault_out/
-python generate_vault.py
-
-# 2. Stage 1: LightGBM account screener
-python review2/stage1_lightgbm.py
-
-# 3. Stage 2: TAGCN transfer classifier with all statements available
-python review2/stage2_tagcn.py
-python review2/stage2_baseline.py        # graph-free LightGBM comparison
-
-# 4. Stage 2, staged: only statements of accounts Stage 1 flagged
-python review2/stage2_staged.py
-
-# 5. Stage 1 + Stage 2 together on the held-out test cases
-python review2/stage3_combined.py
-
-# 6. Pack the trained models for the demo, then start it
-python demo/build_demo_bundle.py
-python -m streamlit run demo/app.py
-```
-
-The generated database `vault_out/bank_vault.db` is large (about 200 MB), so it is **not stored in this repository**. Step 1 recreates it. The data generator uses seed 2025, so the same simulated bank is rebuilt each time.
-
-## Results reported in the paper (simulated data, single run)
-
-| Setting | Result |
-|---|---|
-| Stage 1 on held-out accounts | ROC-AUC 0.990, PR-AUC 0.953 |
-| Stage 2 (TAGCN), all statements available | F1 0.926 |
-| Stage 2, staged (only Stage 1-flagged statements) | F1 0.844 |
-| Graph-free LightGBM | about as good as TAGCN, so we do not credit the graph for the result |
-
-Training is not bit-for-bit deterministic across machines, so your numbers may differ slightly from these.
+- Stage 1 separates mule accounts well on held-out accounts (ROC-AUC 0.990, PR-AUC 0.953).
+- Stage 2 reaches F1 0.926 when every statement is available, and F1 0.844 when it may only use the statements of accounts Stage 1 flagged.
+- A graph-free LightGBM does about as well as the graph network on this data, so we do not credit the graph for the result.
 
 ## Limitations
 
-- Simulated data only, one seed and one run. No confidence intervals.
-- A graph-free model performs about as well as the graph network on this data.
-- The tracing comparison script (score-guided vs. breadth-first) is not part of this repository yet.
+- Simulated data only, one seed and one run, no confidence intervals.
+- Results on real bank data may be very different.
+
+## Status
+
+Work in progress. This repository holds the code for the experiments.
 
 ## Authors
 
