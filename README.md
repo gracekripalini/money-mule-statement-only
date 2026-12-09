@@ -32,7 +32,3 @@ Most research on automated anti-money-laundering assumes the analyst can see the
 ## Status
 
 Work in progress. This repository holds the code for the experiments.
-
-## Authors
-
-Grace Kripalini Gollaboina, Guguloth Srikanth, Ade Dikshith. Guide: P. Vimala Manohara Ruth. Chaitanya Bharathi Institute of Technology (CBIT), Hyderabad, India.
